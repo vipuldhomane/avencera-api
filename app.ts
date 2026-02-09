@@ -1,6 +1,5 @@
 import express from "express";
 
-// import { toNodeHandler } from "better-auth/node";
 import dotenv from "dotenv";
 import helmet from "helmet";
 
@@ -8,7 +7,6 @@ import rateLimit from "express-rate-limit";
 
 // Local Imports
 import routes from "./routes/index";
-// import { auth, getAllowedOrigins } from "./config/auth.js";
 
 // inject ENVs
 dotenv.config();
@@ -26,24 +24,6 @@ app.use(
     max: 500, // limit each IP to 500 requests per windowMs
   }),
 );
-
-// CORS configuration
-// const corsOptions = {
-//   origin: getAllowedOrigins(),
-//   credentials: true,
-//   methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
-//   allowedHeaders: ["Content-Type", "Authorization", "X-Requested-With"],
-// };
-// app.use(cors(corsOptions));
-
-// Logging middleware
-// app.use(morgan("combined"));
-
-// Cookie parser
-// app.use(cookieParser());
-
-// BETTER AUTH HANDLER - MUST BE BEFORE JSON PARSERS
-// app.all("/api/auth/{*any}", toNodeHandler(auth));
 
 // Parse JSON request body
 app.use(express.json({ limit: "1mb" }));
